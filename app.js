@@ -152,6 +152,40 @@ const $ = (id) => document.getElementById(id);
 const fmtUSD = (v) => typeof v === "number" && Number.isFinite(v) ? new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(v) : "Not valued";
 const safeImage = (path) => typeof path === "string" && /^assets\/[a-f0-9]{24}\.jpg$/.test(path) ? path : "";
 const value = (c) => typeof c.estimate_usd === "number" ? c.estimate_usd : -1;
+// BEGIN GUIDE REFERENCE CONTRACT (separate from stored owner values)
+const guideSourceLabels=Object.freeze({
+  tcdb_member_median:"TCDB member median",sportscardspro_raw_guide:"SportsCardsPro raw guide",
+  hobbyscan_raw_guide:"HobbyScan raw guide",ripbin_raw_guide:"Ripbin raw guide",
+  collector_nation_raw_guide:"Collector Nation raw guide",sportlots_nm_guide:"Sportlots NM guide"
+});
+function publicGuideReference(c){
+  const g=c&&c.guide_reference;
+  if(!g||typeof g!=="object"||Array.isArray(g)||c.review_status!=="Verified"||
+     c.identity_unconfirmed!==false||c.parallel!=="Base"||c.estimate_usd!==null||
+     c.estimate_kind!==null||!Array.isArray(c.history)||c.history.length!==0||
+     c.for_sale!==false||c.ebay_url!==null)return null;
+  if(Object.keys(g).sort().join(",")!=="amount_usd,condition,confidence,observed_date,source")return null;
+  if(typeof g.amount_usd!=="number"||!Number.isFinite(g.amount_usd)||g.amount_usd<=0||
+     g.amount_usd>5||Math.abs(g.amount_usd*100-Math.round(g.amount_usd*100))>1e-8||
+     g.confidence!=="low"||!Object.prototype.hasOwnProperty.call(guideSourceLabels,g.source))return null;
+  const expected=g.source==="sportlots_nm_guide"?"unknown_nm_reference":"unknown";
+  if(g.condition!==expected||typeof g.observed_date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(g.observed_date))return null;
+  const parsed=new Date(g.observed_date+"T00:00:00Z");
+  if(!Number.isFinite(parsed.valueOf())||parsed.toISOString().slice(0,10)!==g.observed_date)return null;
+  const age=(Date.now()-parsed.valueOf())/86400000;
+  if(age<0||age>=31)return null;
+  return {amount:g.amount_usd,source:guideSourceLabels[g.source],date:g.observed_date,
+     condition:g.condition==="unknown_nm_reference"?"Actual condition unknown; near-mint guide only":"Actual condition unknown"};
+}
+function showGuideReference(parent,c,detail){
+  const g=publicGuideReference(c);
+  if(!g)return;
+  text(parent,detail?"p":"small","Provisional guide reference "+fmtUSD(g.amount)+" | Low confidence","review-value-note");
+  if(detail)text(parent,"p",g.source+" | Observed "+g.date+" | "+g.condition+
+    ". Not a stored owner estimate, verified sale or price guarantee. Excluded from collection value and price history.","detail-copy");
+}
+// END GUIDE REFERENCE CONTRACT
+
 const text = (parent, name, content, className) => {const n=document.createElement(name);n.textContent=content || "";if(className)n.className=className;parent.appendChild(n);return n;};
 const cleanDate = (s) => /^\d{4}-\d{2}-\d{2}/.test(s||"") ? s.slice(0,10) : "—";
 // Share public collection filters, never a private inventory/copy link.
@@ -484,6 +518,7 @@ function renderCards(){
   if(stamped.length)text(meta,"p","Stamped "+stamped.join(", "),"card-serial");
   text(meta,"p",[c.year,c.brand,c.set].filter(Boolean).join(" · "),"card-info");
   const foot=text(meta,"div","","card-foot"), price=text(foot,"span",fmtUSD(c.estimate_usd),"card-value");
+  showGuideReference(foot,c,false);
   const provisional=c.review_status!=="Verified";
   price.setAttribute("aria-label",(provisional?"Provisional, identity unverified, owner estimated value ":"Owner estimated card value ")+price.textContent);
   if(provisional&&Number.isFinite(c.estimate_usd))text(foot,"small","Provisional estimate · Needs Review","review-value-note");
@@ -571,6 +606,7 @@ function details(c){
  text(info,"p",c.review_status!=="Verified"?
    (Number.isFinite(c.estimate_usd)?"Provisional owner estimate — card identity, parallel or condition is not yet verified; value may change.":"No provisional value published for this card yet; review is still pending."):
    "Owner estimate per card — not a verified sale or price guarantee.","detail-copy");
+ showGuideReference(info,c,true);
  const properties=text(info,"div","","details-grid");
  const featureNames=features.OPTIONS.filter(f=>features.classify(c)[f.key]).map(f=>f.label);
  const serial=features.serialInfo(c);

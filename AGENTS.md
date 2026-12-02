@@ -1,3 +1,6 @@
+## 2026-12-02 public guide-reference presentation candidate
+Separate successor to e2098b9: optional low-confidence source reference labels, 124 Node tests and actual synthetic-guide Chrome mobile/desktop acceptance PASS. No actual guide data released, exporter remains closed. See docs/HANDOFF_20261202_PUBLIC_GUIDE_REFERENCE.md.
+
 ## 2026-12-02 public position and snapshot reconciliation
 Rebuilt stale NFL position lookup against approved Nov10 catalog from pinned original source; all 118 Node tests and actual mobile/desktop Chrome candidate tests pass. Inventory and checklist data unchanged. Source candidate only; see docs/HANDOFF_20261202_PUBLIC_POSITION_SNAPSHOT.md.
 
