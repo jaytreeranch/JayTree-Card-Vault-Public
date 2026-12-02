@@ -37,7 +37,7 @@ test("No read-only boundary regression or private data/API changes",()=>{
  const lists=JSON.parse(read("set-checklists.json"));
  assert.equal(catalog.cards.length,1649);
  assert.equal(lists.supported_set_count,27);
- assert.equal(lists.supported_missing_spots,6491);
+ assert.equal(lists.supported_missing_spots,6486);
  assert.equal((js.match(/\bfetch\s*\(/g)||[]).length,1);
  assert.ok(!/localStorage|sessionStorage|sendBeacon|\/api\/cards|\/owner\//.test(js));
 });

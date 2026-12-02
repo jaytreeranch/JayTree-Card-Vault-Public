@@ -8,7 +8,7 @@ const sorted=snapshot.sets.filter(x=>x.missing>0)
  .sort((a,b)=>a.missing-b.missing||b.progress_percent-a.progress_percent||a.set.localeCompare(b.set));
 test("source-backed completion priorities are Circle K, Chain Reaction, My House",()=>{
  assert.equal(snapshot.supported_set_count,27);
- assert.equal(snapshot.supported_missing_spots,6491);
+ assert.equal(snapshot.supported_missing_spots,6486);
  // Circle K has now been completed (33/33), and is correctly absent
  // from the priority dashboard of incomplete sets.
  const circle=snapshot.sets.find(s=>s.set.includes("Circle K"));

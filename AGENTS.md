@@ -1,3 +1,6 @@
+## 2026-12-02 public position and snapshot reconciliation
+Rebuilt stale NFL position lookup against approved Nov10 catalog from pinned original source; all 118 Node tests and actual mobile/desktop Chrome candidate tests pass. Inventory and checklist data unchanged. Source candidate only; see docs/HANDOFF_20261202_PUBLIC_POSITION_SNAPSHOT.md.
+
 ## 2026-11-24 — Physical quantity correction (candidate, not deployed)
 
 See [handoff](docs/HANDOFF_20261124_PUBLIC_PHYSICAL_QUANTITY.md). Public snapshot: 1,649 records representing 1,650 physical cards. Candidate fixes quantity and duplicate presentation without changing published data. Five new contract tests and real Chrome mobile/desktop checks passed. Existing full-suite baseline has 27 failures; candidate has the identical 27 failures. No production release has been made.

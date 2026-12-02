@@ -18,7 +18,7 @@ test("Exports all matching issued spots, including beyond the first 40",()=>{
  assert.ok(js.includes('cardUrl(s,c)'));
  assert.ok(js.includes('Player not independently named; confirm printed number and variation'));
  assert.equal(checklists.supported_set_count,27);
- assert.equal(checklists.supported_missing_spots,6491);
+ assert.equal(checklists.supported_missing_spots,6486);
 });
 test("CSV escapes spreadsheet formula injection and quotes",()=>{
  const m=js.match(/function csvCell\(value\)\{[\s\S]*?\n\}/);

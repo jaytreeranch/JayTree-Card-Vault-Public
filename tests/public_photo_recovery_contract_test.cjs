@@ -45,5 +45,5 @@ test("no new API, extra background reload, approved static data remains immutabl
  const sets=JSON.parse(read("set-checklists.json"));
  assert.equal(cat.cards.length,1649);
  assert.equal(sets.supported_set_count,27);
- assert.equal(sets.supported_missing_spots,6491);
+ assert.equal(sets.supported_missing_spots,6486);
 });

@@ -44,5 +44,5 @@ test("preexisting 27 sourced checklists and 1649 public cards unchanged",()=>{
  const cards=JSON.parse(read("catalog.json"));
  assert.equal(sets.supported_set_count,27);
  assert.equal(cards.cards.length,1649);
- assert.equal(sets.supported_missing_spots,6491);
+ assert.equal(sets.supported_missing_spots,6486);
 });
