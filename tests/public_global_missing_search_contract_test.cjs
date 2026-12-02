@@ -16,7 +16,7 @@ const matches=q=>{
 };
 test("approved public missing spots include named and unnamed; never invent missing names",()=>{
  assert.equal(data.supported_set_count,27);
- assert.equal(all.length,6491);
+ assert.equal(all.length,6486);
  assert.equal(all.filter(({card})=>!card.player).length,2166);
 });
 test("search supports player, team, and exact printed number without guessing variants",()=>{

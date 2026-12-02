@@ -35,7 +35,7 @@ test("unchanged approved 1,649-card snapshot and set denominators; no new fetch 
  const c=JSON.parse(read("catalog.json")),s=JSON.parse(read("set-checklists.json"));
  assert.equal(c.cards.length,1649);
  assert.equal(s.supported_set_count,27);
- assert.equal(s.supported_missing_spots,6491);
+ assert.equal(s.supported_missing_spots,6486);
  assert.equal((js.match(/\bfetch\s*\(/g)||[]).length,3);
  assert.ok(!/\/api\/|\/owner\//.test(js)&&js.includes("https://formsubmit.co/ajax/jaytreebooks@gmail.com"));
 });

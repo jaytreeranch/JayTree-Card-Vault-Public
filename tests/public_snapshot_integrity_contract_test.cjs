@@ -20,8 +20,8 @@ function audit(mutator){
 test("Current approved static snapshot is internally consistent and produces read-only audit hashes",()=>{
  const r=audit();
  assert.equal(r.exit,0);assert.equal(r.valid,true);
- assert.equal(r.cards,1649);assert.equal(r.verified,621);assert.equal(r.needs_review,1028);
- assert.equal(r.sourced_sets,27);assert.equal(r.missing_numbered_spots,6491);
+ assert.equal(r.cards,1649);assert.equal(r.verified,1396);assert.equal(r.needs_review,253);
+ assert.equal(r.sourced_sets,27);assert.equal(r.missing_numbered_spots,6486);
  assert.match(r.catalog_sha256,/^[a-f0-9]{64}$/);
  assert.match(r.checklists_sha256,/^[a-f0-9]{64}$/);
  assert.match(r.scope,/NOT live owner LAN verification/);

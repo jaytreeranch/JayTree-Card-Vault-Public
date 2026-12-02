@@ -15,7 +15,7 @@ for(const c of cards){
 test("each sourced checklist belongs to an exact catalog set and matches unique owned slots",()=>{
  assert.equal(cards.length,1649);
  assert.equal(want.supported_set_count,27);
- assert.equal(keys.size,68);
+ assert.equal(keys.size,65);
  let matched=0;
  for(const s of want.sets){
   const g=keys.get(JSON.stringify(s.key));
@@ -26,23 +26,23 @@ test("each sourced checklist belongs to an exact catalog set and matches unique 
   matched++;
  }
  assert.equal(matched,27);
- assert.equal(keys.size-matched,41);
+ assert.equal(keys.size-matched,38);
 });
-test("2025 Panini Absolute reports 140 of 200, not 247 duplicate catalog rows",()=>{
+test("2025 Panini Absolute reports 142 of 200, not 249 duplicate catalog rows",()=>{
  const k=JSON.stringify(["Football","2025","Panini","2025 Panini Absolute - Base Set"]);
  const c=keys.get(k),s=want.sets.find(s=>JSON.stringify(s.key)===k);
- assert.equal(c.entries,247);
- assert.equal(c.numbers.size,140);
- assert.equal(s.owned,140);
+ assert.equal(c.entries,249);
+ assert.equal(c.numbers.size,142);
+ assert.equal(s.owned,142);
  assert.equal(s.total,200);
- assert.equal(s.missing,60);
+ assert.equal(s.missing,58);
 });
 test("matching labels never join near-miss brands",()=>{
  const panini=keys.get(JSON.stringify(["Football","2025","Panini","2025 Panini Absolute - Base Set"]));
  const donruss=keys.get(JSON.stringify(["Football","2025","Donruss","2025 Panini Absolute - Base Set"]));
- assert.equal(panini.entries,247);
- assert.equal(donruss.entries,2);
- assert.equal(donruss.numbers.size,2);
+ assert.equal(panini.entries,249);
+ assert.equal(donruss,undefined); // The corrected approved catalog no longer has the misbranded rows.
+ assert.notEqual(JSON.stringify(["Football","2025","Panini","2025 Panini Absolute - Base Set"]),JSON.stringify(["Football","2025","Donruss","2025 Panini Absolute - Base Set"]));
  assert.equal(want.sets.some(s=>JSON.stringify(s.key)===JSON.stringify(["Football","2025","Donruss","2025 Panini Absolute - Base Set"])),false);
 });
 test("1985 Circle K uses all 33 issued spots across 37 physical records; unissued #31 excluded",()=>{

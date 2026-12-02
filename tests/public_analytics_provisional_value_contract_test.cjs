@@ -35,11 +35,11 @@ test("Needs Review cards may display existing provisional prices; no invented pr
  assert.ok(js.includes('fmtUSD(c.estimate_usd)'));
  assert.ok(!js.includes("c.estimate_usd=0"));
  assert.equal(cat.cards.length,1649);
- assert.equal(cat.needs_review_count,1028);
+ assert.equal(cat.needs_review_count,253);
  assert.equal(cat.cards.filter(c=>c.review_status==="Needs review"&&Number.isFinite(c.estimate_usd)).length,0);
 });
 test("Approved public dataset, screenshot images and card IDs remain unmodified",()=>{
- assert.equal(cat.verified_count,621);
- assert.equal(cat.needs_review_count,1028);
+ assert.equal(cat.verified_count,1396);
+ assert.equal(cat.needs_review_count,253);
  assert.ok(cat.cards.every(c=>/^[a-f0-9]{24}$/.test(c.id)));
 });

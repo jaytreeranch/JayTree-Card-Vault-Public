@@ -10,7 +10,7 @@ const card=check.sets.find(s=>s.missing_cards.some(c=>c.player==="Brock Bowers")
 const s=check.sets.find(s=>s.missing_cards.includes(card));
 test("new card link uniquely identifies sourced set and missing printed number",()=>{
  assert.equal(check.supported_set_count,27);
- assert.equal(check.supported_missing_spots,6491);
+ assert.equal(check.supported_missing_spots,6486);
  const tuple=[...s.key,String(card.number)];
  assert.equal(tuple.length,5);
  assert.equal(tuple[4],"6");

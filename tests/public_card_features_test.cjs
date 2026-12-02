@@ -36,7 +36,7 @@ test("OR semantics for multi-select; no selected features means all",()=>{
 test("published classifications do not invent autographs or patches",()=>{
  assert.equal(cards.length,1649);
  const counts=Object.fromEntries(OPTIONS.map(x=>[x.key,cards.filter(c=>classify(c)[x.key]).length]));
- assert.equal(counts.parallel,323);
+ assert.equal(counts.parallel,995);
  assert.equal(counts.serial,2);
  assert.equal(counts.autograph,0);
  assert.equal(counts.patch,0);

@@ -16,7 +16,7 @@ test("Position source joins exactly current owner-approved PUBLIC catalog withou
  assert.match(pos.source_sha256,/^[a-f0-9]{64}$/);
  assert.equal(pos.published_football_cards,1159);
  assert.equal(pos.cards_with_position,1032);
- assert.equal(pos.players_with_position,416);
+ assert.equal(pos.players_with_position,415);
  const uniq=new Set(cards.cards.filter(x=>x.sport==="Football").map(x=>x.player));
  assert.ok(Object.keys(pos.positions_by_name).every(n=>uniq.has(n)));
  assert.equal(cards.cards.filter(x=>x.sport==="Football"&&
@@ -76,10 +76,8 @@ test("Direct correction uses free HTTPS FormSubmit AJAX, not email app, newslett
 
 test("Published checklist Auto subset does not mean the owned copy is signed",()=>{
  const autolist=cards.cards.filter(x=>/base autographs/i.test(x.set));
- assert.equal(autolist.length,2);
- assert.deepEqual(autolist.map(x=>x.player).sort(),["Craig Morton","James Lofton"]);
- assert.ok(autolist.every(x=>x.review_status==="Needs review"&&x.identity_unconfirmed));
- assert.ok(autolist.every(x=>feat.classify(x).autograph===false));
+ assert.equal(autolist.length,0); // Both historical ambiguous entries were reclassified in the approved snapshot.
+ assert.equal(feat.classify({set:"Base Autographs",review_status:"Needs review",identity_unconfirmed:true}).autograph,false);
  assert.equal(cards.cards.filter(x=>feat.classify(x).autograph).length,0);
  assert.ok(feat.classify({sport:"Football",is_autograph:true,identity_unconfirmed:false}).autograph);
  assert.ok(!feat.classify({set:"Base Autographs",identity_unconfirmed:false}).autograph);
@@ -106,8 +104,8 @@ test("Two published serial-numbered editions including GitHub ticket #3 Justin H
 
 test("Published private boundaries and card source integrity unaffected",()=>{
  assert.equal(cards.readonly,true);
- assert.equal(cards.verified_count,621);
- assert.equal(cards.needs_review_count,1028);
+ assert.equal(cards.verified_count,1396);
+ assert.equal(cards.needs_review_count,253);
  assert.ok(cards.cards.every(x=>x.id&&!Object.hasOwn(x,"storage")));
  assert.ok(!app.includes("192.168."));
  assert.ok(!app.includes("8770"));
